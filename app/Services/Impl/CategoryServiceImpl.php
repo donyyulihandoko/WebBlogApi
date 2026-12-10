@@ -6,7 +6,9 @@ use App\Models\Category;
 use App\Repositories\CategoryRepository;
 use App\Services\CategoryService;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 use Override;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class CategoryServiceImpl implements CategoryService
 {
@@ -17,7 +19,7 @@ class CategoryServiceImpl implements CategoryService
     }
 
     #[Override]
-    public function getAllCategories(): Collection
+    public function getAllCategoriesWithCountPost(): Collection
     {
         return $this->categoryRepository->getCategories();
     }
@@ -25,19 +27,16 @@ class CategoryServiceImpl implements CategoryService
     #[Override]
     public function createCategory(array $data): Category
     {
+        $data['slug'] ??= Str::slug($data['name']);
         return $this->categoryRepository->create($data);
     }
 
     #[Override]
-    public function showCategory(Category $category): Category
+    public function updateCategory(Category $category, array $data): Category
     {
-        return $this->categoryRepository->get($category);
-    }
-
-    #[Override]
-    public function updateCategory(Category $category, array $data): bool
-    {
+        $data['slug'] ??= Str::slug($data['name']);
         return $this->categoryRepository->update($category, $data);
+        
     }
 
     #[Override]
@@ -45,4 +44,5 @@ class CategoryServiceImpl implements CategoryService
     {
         return $this->categoryRepository->delete($category);
     }
+
 }

@@ -8,11 +8,9 @@ interface CategoryRepository
 {
     public function getCategories();
 
-    public function create(array $data);
+    public function create(array $data):Category;
 
-    public function get(Category $category);
-
-    public function update(Category $category, array $data);
+    public function update(Category $category, array $data): Category;
 
     public function delete(Category $category);
 }
