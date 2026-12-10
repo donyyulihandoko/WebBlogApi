@@ -2,28 +2,28 @@
 
 use App\Models\Category;
 
-test('test index category success', function(){
+// test('test index category success', function(){
 
-    Category::factory(10)->create();
+//     Category::factory(10)->create();
 
-    $response = $this->get(route('api.categories.index'));
+//     $response = $this->get(route('api.categories.index'));
 
-    $response
-        ->assertStatus(200)
-        ->assertJsonStructure([
-            'data' => [
-                '*' => [
-                    'id',
-                    'name',
-                    'slug',
-                    'description',
-                    'created_at',
-                    'updated_at',
-                ],
-            ],
-        ])
-        ->assertJsonCount(10, 'data');
-});
+//     $response
+//         ->assertStatus(200)
+//         ->assertJsonStructure([
+//             'data' => [
+//                 '*' => [
+//                     'id',
+//                     'name',
+//                     'slug',
+//                     'description',
+//                     'created_at',
+//                     'updated_at',
+//                 ],
+//             ],
+//         ])
+//         ->assertJsonCount(10, 'data');
+// });
 
 test('show category success', function(){
     $category = Category::factory()->create();

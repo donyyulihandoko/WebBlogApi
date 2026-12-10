@@ -15,7 +15,14 @@ class CategoryCollection extends ResourceCollection
     public function toArray(Request $request): array
     {
         return [
-            'data' => CategoryResource::collection($this->collection)
+            'data' => CategoryResource::collection($this->collection), 
+            'meta' => [
+                'total' => $this->total(),
+                'count' => $this->count(),
+                'per_page' => $this->perPage(),
+                'current_page' => $this->currentPage(),
+                'total_pages' => $this->lastPage()
+            ]
         ];
     }
 }
