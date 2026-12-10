@@ -3,47 +3,61 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
+use App\Http\Resources\Categories\CategoryCollection;
+use App\Http\Resources\Categories\CategoryResource;
+use App\Models\Category;
+use App\Services\CategoryService;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\JsonResponse;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(private CategoryService $categoryService)
     {
-        //
+        // 
+    }
+    
+    public function index(): JsonResponse
+    {
+        $categories = $this->categoryService->getAllCategoriesWithCountPost();
+        return (new CategoryCollection($categories))->response()->setStatusCode(200);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    
+    public function store(StoreCategoryRequest $request): JsonResponse
     {
-        //
+        $store = $this->categoryService->createCategory($request->validated());
+        return response()->json([
+            'message' => 'Category created successfully',
+            'category' => new CategoryResource($store)
+        ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+
+    public function show(Category $category)
     {
-        //
+        return (new CategoryResource($category))->response()->setStatusCode(200);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+   
+    public function update(UpdateCategoryRequest $request, Category $category)
     {
-        //
+        $update = $this->categoryService->updateCategory($category, $request->validated());
+        return response()->json([
+            'message' => 'Category updated successfully',
+            'category' => new CategoryResource($update)
+        ], 201);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+   
+    public function destroy(Category $category)
     {
-        //
+        $this->categoryService->deleteCategory($category);
+
+        return response()->json([
+            'message' => 'Category deleted successfully'
+        ], 200);
     }
 }

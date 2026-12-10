@@ -10,9 +10,9 @@ use Override;
 class CategoryRepositoryImpl implements CategoryRepository
 {
     #[Override]
-    public function getCategories(): Collection
+    public function getCategories()
     {
-        return Category::all();
+        return Category::withCount('posts')->get();
     }
 
     #[Override]
@@ -22,16 +22,13 @@ class CategoryRepositoryImpl implements CategoryRepository
             ->create($data);
     }
 
-    #[Override]
-    public function get(Category $category): Category
-    {
-        return $category;
-    }
 
     #[Override]
-    public function update(Category $category, array $data): bool
+    public function update(Category $category, array $data): Category
     {
-        return $category->update($data);
+        $category->update($data);
+
+        return $category->fresh();
     }
 
     #[Override]

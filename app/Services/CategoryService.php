@@ -7,13 +7,11 @@ use Illuminate\Database\Eloquent\Collection;
 
 interface CategoryService
 {
-    public function getAllCategories(): Collection;
+    public function getAllCategoriesWithCountPost(): Collection;
 
     public function createCategory(array $data): Category;
 
-    public function showCategory(Category $category): Category;
-
-    public function updateCategory(Category $category, array $data): bool;
+    public function updateCategory(Category $category, array $data): Category;
 
     public function deleteCategory(Category $category): bool;
 }

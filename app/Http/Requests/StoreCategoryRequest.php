@@ -2,10 +2,11 @@
 
 namespace App\Http\Requests;
 
-// use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class CategoryCreateRequest extends FormRequest
+class StoreCategoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,17 +23,12 @@ class CategoryCreateRequest extends FormRequest
      */
     public function rules(): array
     {
+        $category = $this->route('category');
+
         return [
-            'name' => ['required', 'min:3', 'max:100'],
-            'slug' => ['required', 'unique:categories,slug', 'min:3', 'max:100'],
+            'name' => ['required', 'string', 'min:3', 'max:100'],
+            'slug' => ['nullable', 'string',  'min:3', 'max:100', 'unique:categories,slug'],
             'description' => ['required', 'min:10', 'max:500']
         ];
-    }
-
-    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
-    {
-        throw new \Illuminate\Http\Exceptions\HttpResponseException(response([
-            'errors' => $validator->getMessageBag()
-        ], 400));
     }
 }
