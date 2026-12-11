@@ -19,7 +19,7 @@ class TagResource extends JsonResource
             'name'          => $this->name,
             'slug'          => $this->slug,
             'post_count'    => $this->whenCounted('posts'),
-            'created_at'    => $this->created_at->toDateTimeString()  
+            'created_at'    => $this->created_at
         ];
     }
 }
