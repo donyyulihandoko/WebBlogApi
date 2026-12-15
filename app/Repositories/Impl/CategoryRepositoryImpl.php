@@ -22,6 +22,12 @@ class CategoryRepositoryImpl implements CategoryRepository
             ->create($data);
     }
 
+    #[Override]
+    public function getCategory(Category $category): Category
+    {
+        return $category->loadCount('posts');
+    }
+
 
     #[Override]
     public function update(Category $category, array $data): Category

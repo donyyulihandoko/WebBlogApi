@@ -11,6 +11,8 @@ interface CategoryService
 
     public function createCategory(array $data): Category;
 
+    public function getCategoryWithPostCount(Category $category): Category;
+
     public function updateCategory(Category $category, array $data): Category;
 
     public function deleteCategory(Category $category): bool;

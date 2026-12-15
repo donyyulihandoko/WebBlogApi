@@ -38,6 +38,7 @@ class CategoryController extends Controller
 
     public function show(Category $category)
     {
+        $category = $this->categoryService->getCategoryWithPostCount($category);
         return (new CategoryResource($category))->response()->setStatusCode(200);
     }
 

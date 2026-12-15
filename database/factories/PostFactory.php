@@ -18,7 +18,12 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title' => $this->faker->sentence(),
+            'body' => $this->faker->paragraph(),
+            'category_id' => \App\Models\Category::factory(),
+            'cover_image' => null,
+            'user_id' => \App\Models\User::factory(),
+            'excerpt' => $this->faker->paragraph(),
         ];
     }
 }

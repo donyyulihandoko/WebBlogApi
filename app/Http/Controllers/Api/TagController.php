@@ -40,6 +40,7 @@ class TagController extends Controller
    
     public function show(Tag $tag):JsonResponse
     {
+        $tag = $this->tagService->getTagWithCountPost($tag);
         return (new TagResource($tag))->response()->setStatusCode(200);
     }
 
