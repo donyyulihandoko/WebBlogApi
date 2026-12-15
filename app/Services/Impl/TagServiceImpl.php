@@ -25,14 +25,21 @@ class TagServiceImpl implements TagService
     public function createTag(array $data): Tag
     {
         $data['slug'] ??= Str::slug($data['name']);
-        return $this->tagRepository->create($data);
+        $tag = $this->tagRepository->create($data);
+        return $tag->load(['posts']);   
+    }
+
+    public function getTagWithCountPost(Tag $tag): Tag
+    {
+        return $this->tagRepository->getTag($tag);
     }
 
     #[Override]
     public function updateTag(Tag $tag, array $data): Tag
     {
         $data['slug'] ??= Str::slug($data['name']);
-        return $this->tagRepository->update($tag, $data);
+        $tag = $this->tagRepository->update($tag, $data);
+        return $tag->load(['posts']);
     }
 
     #[Override]

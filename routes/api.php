@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Api\CategoryController;
-use App\Http\Controllers\Api\TagController;
+use App\Http\Controllers\Api\PostController;
 use Illuminate\Container\Attributes\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -23,10 +24,15 @@ Route::controller(CategoryController::class)->middleware(['auth:sanctum'])->grou
     Route::delete('/categories/{category}', 'destroy')->name('api.categories.destroy');
 });
 
-Route::controller(TagController::class)->group(function(){
+Route::controller(TagController::class)->middleware(['auth:sanctum'])->group(function(){
     Route::get('/tags', 'index')->name('api.tags.index');
     Route::post('/tags', 'store')->name('api.tags.store');
     Route::get('/tags/{tag}', 'show')->name('api.tags.show');
     Route::put('/tags/{tag}', 'update')->name('api.tags.update');
     Route::delete('/tags/{tag}', 'destroy')->name('api.tags.destroy');
+});
+
+Route::controller(PostController::class)->middleware(['auth:sanctum'])->group(function(){
+     Route::get('/posts', 'index')->name('api.posts.index');
+     Route::post('/posts', 'store')->name('api.posts.store');
 });

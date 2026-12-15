@@ -28,15 +28,22 @@ class CategoryServiceImpl implements CategoryService
     public function createCategory(array $data): Category
     {
         $data['slug'] ??= Str::slug($data['name']);
-        return $this->categoryRepository->create($data);
+        $category = $this->categoryRepository->create($data);
+        return $category->loadCount('posts');
+    }
+
+    #[Override]
+    public function getCategoryWithPostCount(Category $category): Category
+    {
+        return $this->categoryRepository->getCategory($category);
     }
 
     #[Override]
     public function updateCategory(Category $category, array $data): Category
     {
         $data['slug'] ??= Str::slug($data['name']);
-        return $this->categoryRepository->update($category, $data);
-        
+        $category = $this->categoryRepository->update($category, $data);
+        return $category->loadCount('posts');
     }
 
     #[Override]

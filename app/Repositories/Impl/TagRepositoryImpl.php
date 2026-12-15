@@ -22,6 +22,12 @@ class TagRepositoryImpl implements TagRepository
     }
 
     #[Override]
+    public function getTag(Tag $tag): Tag
+    {
+        return $tag->loadCount('posts');
+    }
+
+    #[Override]
     public function update(Tag $tag, array $data): Tag
     {
         $tag->update($data);

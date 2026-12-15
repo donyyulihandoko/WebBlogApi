@@ -2,13 +2,12 @@
 
 namespace App\Http\Resources\Posts;
 
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\Categories\CategoryResource;
 use App\Http\Resources\Tags\TagResource;
 use App\Http\Resources\Users\UserResource;
-use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class PostResourse extends JsonResource
+class PostResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -17,7 +16,7 @@ class PostResourse extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
+            return [
            'id'             => $this->id,
            'title'          => $this->title,
            'slug'           => $this->slug,

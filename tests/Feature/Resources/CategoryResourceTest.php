@@ -1,29 +1,36 @@
 <?php
 
 use App\Models\Category;
+use Laravel\Sanctum\Sanctum;
+use App\Models\User;
 
-// test('test index category success', function(){
+beforeEach(function () {
+    $user = User::factory()->create();
+    Sanctum::actingAs($user); 
+});
 
-//     Category::factory(10)->create();
+test('test index category success', function(){
 
-//     $response = $this->get(route('api.categories.index'));
+    Category::factory(10)->create();
 
-//     $response
-//         ->assertStatus(200)
-//         ->assertJsonStructure([
-//             'data' => [
-//                 '*' => [
-//                     'id',
-//                     'name',
-//                     'slug',
-//                     'description',
-//                     'created_at',
-//                     'updated_at',
-//                 ],
-//             ],
-//         ])
-//         ->assertJsonCount(10, 'data');
-// });
+    $response = $this->get(route('api.categories.index'));
+
+    $response
+        ->assertStatus(200)
+        ->assertJsonStructure([
+            'data' => [
+                '*' => [
+                    'id',
+                    'name',
+                    'slug',
+                    'description',
+                    'created_at',
+                    'updated_at',
+                ],
+            ],
+        ])
+        ->assertJsonCount(10, 'data');
+});
 
 test('show category success', function(){
     $category = Category::factory()->create();
@@ -57,7 +64,7 @@ test('create category success', function(){
         'description' => 'This is a test category',
     ];
 
-    $response = $this->post(route('api.categories.create'), $data);
+    $response = $this->post(route('api.categories.store'), $data);
 
     $response->assertStatus(201)
         ->assertJson([

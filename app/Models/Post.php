@@ -8,14 +8,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 
 #[Fillable(['user_id', 'category_id', 'title', 'slug', 'excerpt', 'body', 'cover_image', 'is_published', 'status', 'published_at'])]
-
+#[ObservedBy(\App\Observers\PostObserver::class)]
 class Post extends Model
 {
     /** @use HasFactory<\Database\Factories\PostFactory> */
     use HasFactory;
     protected $table = 'posts';
+    
 
     protected $casts = [
         'status' => \App\Enum\PostStatus::class,
