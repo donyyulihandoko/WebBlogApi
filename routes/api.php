@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\PostController;
 use Illuminate\Container\Attributes\Auth;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,15 @@ Route::controller(TagController::class)->middleware(['auth:sanctum'])->group(fun
 });
 
 Route::controller(PostController::class)->middleware(['auth:sanctum'])->group(function(){
-     Route::get('/posts', 'index')->name('api.posts.index');
-     Route::post('/posts', 'store')->name('api.posts.store');
+    Route::get('/posts', 'index')->name('api.posts.index');
+    Route::post('/posts', 'store')->name('api.posts.store');
+    Route::get('/posts/{post}', 'show')->name('api.posts.show');
+    Route::put('/posts/{post}', 'update')->name('api.posts.update');
+    Route::delete('/posts/{post}', 'destroy')->name('api.posts.destroy');
+});
+
+Route::controller(CommentController::class)->group(function(){
+    Route::get('/posts/{post}/comments', 'index')->name('api.posts.comments');
+    Route::post('/posts/{post}/comments', 'store')->name('api.posts.comments.store')->middleware('auth:sanctum');
+    Route::delete('/posts/{post}/comments/{comments}', 'destroy')->name('api.posts.comments.destroy')->middleware('auth:sanctum');
 });

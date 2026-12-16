@@ -3,47 +3,44 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreCommentRequest;
+use App\Http\Resources\Comments\CommentsCollection;
+use App\Http\Resources\Comments\CommentsResource;
+use App\Models\Comment;
+use App\Models\Post;
+use App\Services\CommentService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(private CommentService $commentService)
     {
         //
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    
+    public function index(Post $post): JsonResponse
     {
-        //
+        $comments = $this->commentService->getCommentByPost($post);
+        return (new CommentsCollection($comments))->response()->setStatusCode(200);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+   
+    public function store(StoreCommentRequest $request, Post $post): JsonResponse
     {
-        //
+        $comment = $this->commentService->createComment($post, $request->validated());
+
+        return response()->json([
+            'message' => "Comments created successfully",
+            '$comment' => new CommentsResource($comment)
+        ], 201);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Comment $comment)
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        $this->commentService->deleteComment($comment);
+        return response()->json([
+            'message' => 'Comment deleted'
+        ], 200);
     }
 }
